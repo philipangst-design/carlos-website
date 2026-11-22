@@ -172,6 +172,21 @@
     hv.addEventListener("play", setLabel); hv.addEventListener("pause", setLabel);
     hv.addEventListener("playing", () => hv.classList.add("is-ready"));
     setLabel();
+    // Autoplay absichern: stumm erzwingen, sofort starten und, falls der Browser
+    // blockiert (z. B. iPhone im Stromsparmodus), bei der ersten Berührung/Scroll starten.
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      let userPaused = false;
+      hp.addEventListener("click", () => { userPaused = !hv.paused; }, true);
+      hv.muted = true; hv.defaultMuted = true; hv.playsInline = true;
+      hv.setAttribute("muted", ""); hv.setAttribute("playsinline", ""); hv.setAttribute("webkit-playsinline", "");
+      const tryPlay = () => { if (userPaused || !hv.paused) return; const p = hv.play(); if (p && p.catch) p.catch(() => {}); };
+      tryPlay();
+      hv.addEventListener("loadeddata", tryPlay, { once: true });
+      hv.addEventListener("canplay", tryPlay, { once: true });
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) tryPlay(); });
+      ["touchstart", "pointerdown", "scroll", "keydown"].forEach((ev) =>
+        window.addEventListener(ev, function once() { tryPlay(); window.removeEventListener(ev, once); }, { passive: true }));
+    }
   }
 
   document.getElementById("year").textContent = new Date().getFullYear();
