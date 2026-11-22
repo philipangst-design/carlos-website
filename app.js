@@ -163,6 +163,24 @@
     });
   }
 
+  // Clips: erst laden, wenn sie in die Nähe kommen; nur sichtbare spielen
+  const clips = document.querySelectorAll(".clip__video");
+  if (clips.length) {
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const load = (v) => { const s = v.querySelector("source[data-src]"); if (s) { s.src = s.dataset.src; s.removeAttribute("data-src"); v.load(); } };
+    if (still || !("IntersectionObserver" in window)) {
+      clips.forEach((v) => { v.controls = true; v.preload = "metadata"; load(v); });
+    } else {
+      const near = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { load(e.target); near.unobserve(e.target); } }), { rootMargin: "400px 400px" });
+      const vis = new IntersectionObserver((es) => es.forEach((e) => {
+        const v = e.target;
+        if (e.intersectionRatio >= 0.5) { load(v); v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+        else v.pause();
+      }), { threshold: [0, 0.5] });
+      clips.forEach((v) => { v.muted = true; near.observe(v); vis.observe(v); });
+    }
+  }
+
   // Hero-Video: Pause-Knopf, und bei "Bewegung reduzieren" nur das Standbild
   const hv = document.querySelector(".hero__video"), hp = document.querySelector(".hero__pause");
   if (hv && hp) {

@@ -356,3 +356,11 @@ a.partner:hover { transform: translateY(-3px); box-shadow: 0 18px 36px -20px rgb
 .hero__pause-icon { width: 12px; height: 14px; border-left: 4px solid #fff; border-right: 4px solid #fff; }
 .hero__pause.is-paused .hero__pause-icon { width: 0; height: 0; border-style: solid; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent #fff; margin-left: 3px; }
 @media (prefers-reduced-motion: reduce) { .hero__video { display: none; } .hero__pause { display: none; } }
+
+/* Clips: Hochkant-Videos, laufen nur im sichtbaren Bereich */
+.clips { padding-bottom: var(--space-24); }
+.clip { margin: 0; scroll-snap-align: start; }
+.clip__video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: var(--radius-lg); background: var(--night-2); }
+.clip figcaption { margin-top: var(--space-3); display: grid; gap: 2px; letter-spacing: -.01em; }
+.clip figcaption strong { font-size: 1rem; font-weight: 600; color: var(--white); }
+.clip figcaption span { font-size: .9375rem; color: var(--mist); }
