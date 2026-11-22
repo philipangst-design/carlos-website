@@ -364,3 +364,75 @@ a.partner:hover { transform: translateY(-3px); box-shadow: 0 18px 36px -20px rgb
 .clip figcaption { margin-top: var(--space-3); display: grid; gap: 2px; letter-spacing: -.01em; }
 .clip figcaption strong { font-size: 1rem; font-weight: 600; color: var(--white); }
 .clip figcaption span { font-size: .9375rem; color: var(--mist); }
+
+/* ===== Anpassungen nach Design-Prüfung (22.11.2026) ===== */
+:root { --accent-btn: #d64f00; --accent-ink: #b84400; }
+/* Orange Buttons mit genug Kontrast */
+.btn--primary, .nav__cta { background: var(--accent-btn); }
+.btn--primary:hover { background: #e85a0c; }
+/* "Sobre mí"-Label wie alle anderen orange */
+.split__text .eyebrow { color: var(--accent-ink); font-size: 1.0625rem; }
+/* Hero: Text besser lesbar über dem Video */
+.hero__shade { background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,.15) 28%, rgba(0,0,0,.35) 50%, rgba(0,0,0,.55) 70%, rgba(0,0,0,.92) 100%); }
+.hero__lead, .hero__title { text-shadow: 0 2px 24px rgba(0,0,0,.35); }
+.hero .eyebrow, .h3 { text-wrap: balance; }
+.hero__pause { width: 44px; height: 44px; }
+/* Einheitliche Abschnittsköpfe: Titel links, Intro rechts */
+.section__head { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: end; column-gap: var(--space-12); row-gap: var(--space-6); }
+.section__head .h2 { max-width: none; }
+.section__head > .btn { justify-self: end; }
+@media (max-width: 860px) { .section__head { grid-template-columns: 1fr; } .section__head > .btn { justify-self: start; } }
+/* Erfolge: Spalten nicht künstlich strecken */
+.results { align-items: start; }
+/* Coaching-Fotos: weniger Boden, mehr Carlos */
+.duo img { aspect-ratio: 4 / 3; object-position: 50% 42%; }
+@media (max-width: 600px) { .duo img { aspect-ratio: 3 / 4; } }
+/* About-Foto auf Tablet/Handy nicht oben abschneiden */
+@media (max-width: 860px) { .split__media img { aspect-ratio: 4 / 5; object-position: 50% 30%; } }
+/* Nachtrekord-Karte auf dem Handy: Bild oben, Text darunter */
+@media (max-width: 734px) {
+  .record { display: block; min-height: 0; background: var(--night-2); }
+  .record img { position: static; aspect-ratio: 4 / 5; height: auto; }
+  .record::after { display: none; }
+  .record__body { padding: var(--space-8); }
+}
+/* YouTube-Karten: Play-Knopf aus dem Titel heraus */
+.videos .video:not(.video--feature) .video__play { width: 48px; height: 48px; left: auto; right: var(--space-4); top: var(--space-4); margin: 0; }
+.videos .video:not(.video--feature) .video__play::before { left: 19px; top: 15px; border-width: 9px 0 9px 14px; }
+@media (max-width: 734px) {
+  .video--feature .video__play { width: 48px; height: 48px; left: auto; right: var(--space-4); top: var(--space-4); margin: 0; }
+  .video--feature .video__play::before { left: 19px; top: 15px; border-width: 9px 0 9px 14px; }
+  .video--feature .video__title { font-size: clamp(1.25rem, 3vw, 2.25rem); left: var(--space-6); right: var(--space-6); bottom: var(--space-6); }
+}
+/* Kategorie-Kacheln: Titel lesbar */
+.cat::after { background: linear-gradient(180deg, rgba(0,0,0,0) 25%, rgba(0,0,0,.8) 100%); }
+.cat img[src*="training-home"] { object-position: 50% 70%; }
+.cat__arrow { background: rgba(0,0,0,.35); }
+/* Galerie und Clips: Bildunterschriften einzeilig, gleiche Linie */
+.shot figcaption, .clip figcaption span { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+/* Clips: Pause/Play-Knopf pro Video */
+.clip { position: relative; }
+.clip__video { cursor: pointer; }
+.clip__toggle {
+  position: absolute; right: var(--space-3); top: var(--space-3); width: 44px; height: 44px; border: 0; border-radius: 50%;
+  display: grid; place-items: center; background: rgba(0,0,0,.35); -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25); transition: transform .12s ease-out, background .2s;
+}
+.clip__toggle:hover { background: rgba(0,0,0,.5); }
+.clip__toggle:active { transform: scale(.92); }
+.clip__toggle.is-paused .hero__pause-icon { width: 0; height: 0; border-style: solid; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent #fff; margin-left: 3px; }
+/* Größere Tippflächen auf dem Handy */
+@media (max-width: 1100px) {
+  .lang a { padding: 8px 12px; }
+  .nav__toggle { min-height: 44px; padding: 0 8px; }
+  .nav__list { height: calc(100vh - var(--nav-h)); height: calc(100dvh - var(--nav-h)); overflow: auto; }
+}
+.socials a, .footer a { display: inline-block; padding: 12px 4px; }
+@media (max-width: 734px) { .btn--small { min-height: 44px; } }
+body.is-locked { overflow: hidden; }
+/* WhatsApp-Knopf: erst nach dem Hero, dunkles Symbol für Kontrast */
+.wa-float { color: #04260f; bottom: max(20px, env(safe-area-inset-bottom)); opacity: 0; visibility: hidden; transform: translateY(12px) scale(.9); transition: opacity .35s var(--spring), transform .45s var(--spring), visibility .35s; }
+.wa-float.is-shown { opacity: 1; visibility: visible; transform: none; }
+.wa-float.is-shown:hover { transform: scale(1.06); }
+/* Footer auf dem Handy sauber untereinander */
+@media (max-width: 600px) { .footer__inner { flex-direction: column; align-items: flex-start; gap: var(--space-2); } }

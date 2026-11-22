@@ -2,11 +2,11 @@
   const LANG = (document.documentElement.lang || "de").slice(0, 2);
   const I18N = {
     de: { hi: "Hallo Carlos!", form: (n, t) => "Hallo Carlos, " + (n ? "hier ist " + n + ". " : "") + "Ich schreibe dir wegen: " + t + ".",
-          cat: { supplements: "Supplement", training: "Trainingsgerät" }, buy: "Auf Amazon ansehen", soon: "Link folgt", locale: "de-DE", pause: "Video pausieren", play: "Video abspielen" },
+          cat: { supplements: "Supplement", training: "Trainingsgerät" }, buy: "Auf Amazon ansehen", soon: "Link folgt", locale: "de-DE", pause: "Video pausieren", play: "Video abspielen", menu: "Menü", close: "Schließen" },
     en: { hi: "Hi Carlos!", form: (n, t) => "Hi Carlos, " + (n ? "this is " + n + ". " : "") + "I'm writing to you about: " + t + ".",
-          cat: { supplements: "Supplement", training: "Training gear" }, buy: "View on Amazon", soon: "Link coming soon", locale: "en-US", pause: "Pause video", play: "Play video" },
+          cat: { supplements: "Supplement", training: "Training gear" }, buy: "View on Amazon", soon: "Link coming soon", locale: "en-US", pause: "Pause video", play: "Play video", menu: "Menu", close: "Close" },
     es: { hi: "¡Hola Carlos!", form: (n, t) => "Hola Carlos, " + (n ? "soy " + n + ". " : "") + "Te escribo por: " + t + ".",
-          cat: { supplements: "Suplemento", training: "Equipo de entrenamiento" }, buy: "Ver en Amazon", soon: "Enlace próximamente", locale: "es-VE", pause: "Pausar video", play: "Reproducir video" }
+          cat: { supplements: "Suplemento", training: "Equipo de entrenamiento" }, buy: "Ver en Amazon", soon: "Enlace próximamente", locale: "es-VE", pause: "Pausar video", play: "Reproducir video", menu: "Menú", close: "Cerrar" }
   }[LANG] || null;
   if (!I18N) return;
   const L = (v) => (v && typeof v === "object") ? (v[LANG] || v.de) : v;
@@ -35,19 +35,23 @@
   // Navigation mobil
   const toggle = document.querySelector(".nav__toggle");
   const list = document.getElementById("nav-list");
-  toggle.addEventListener("click", () => {
-    const open = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!open));
-    list.classList.toggle("is-open", !open);
-  });
-  list.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
-    toggle.setAttribute("aria-expanded", "false");
-    list.classList.remove("is-open");
-  }));
+  const setMenu = (open) => {
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.textContent = open ? I18N.close : I18N.menu;
+    list.classList.toggle("is-open", open);
+    document.body.classList.toggle("is-locked", open);
+  };
+  toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+  list.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && list.classList.contains("is-open")) { setMenu(false); toggle.focus(); } });
 
   // Header-Zustand
   const header = document.querySelector(".header");
-  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 40);
+  const waFloat = document.querySelector(".wa-float");
+  const onScroll = () => {
+    header.classList.toggle("is-scrolled", window.scrollY > 40);
+    if (waFloat) waFloat.classList.toggle("is-shown", window.scrollY > window.innerHeight * 0.8);
+  };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
@@ -174,10 +178,23 @@
       const near = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { load(e.target); near.unobserve(e.target); } }), { rootMargin: "400px 400px" });
       const vis = new IntersectionObserver((es) => es.forEach((e) => {
         const v = e.target;
-        if (e.intersectionRatio >= 0.5) { load(v); v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+        if (e.intersectionRatio >= 0.5) { if (v._held && v._held()) return; load(v); v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
         else v.pause();
       }), { threshold: [0, 0.5] });
-      clips.forEach((v) => { v.muted = true; near.observe(v); vis.observe(v); });
+      clips.forEach((v) => {
+        v.muted = true; near.observe(v); vis.observe(v);
+        const fig = v.closest(".clip");
+        const btn = document.createElement("button");
+        btn.type = "button"; btn.className = "clip__toggle"; btn.setAttribute("aria-label", I18N.pause);
+        btn.innerHTML = '<span class="hero__pause-icon" aria-hidden="true"></span>';
+        fig.appendChild(btn);
+        let held = false;
+        const sync = () => { const paused = v.paused; btn.classList.toggle("is-paused", paused); btn.setAttribute("aria-label", paused ? I18N.play : I18N.pause); };
+        v.addEventListener("play", sync); v.addEventListener("pause", sync); sync();
+        const flip = () => { if (v.paused) { held = false; load(v); v.play().catch(() => {}); } else { held = true; v.pause(); } };
+        btn.addEventListener("click", flip); v.addEventListener("click", flip);
+        v._held = () => held;
+      });
     }
   }
 
