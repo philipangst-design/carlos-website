@@ -482,3 +482,15 @@ body.is-locked { overflow: hidden; }
 .store__title { font-size: clamp(2rem, 4.6vw, 3.25rem); font-weight: 700; line-height: 1.05; letter-spacing: -.03em; }
 .store__meta { font-size: 1.1875rem; color: rgba(255,255,255,.85); margin-bottom: var(--space-3); }
 @media (max-width: 734px) { .store { min-height: 420px; padding: var(--space-8); } .store::after { background: linear-gradient(180deg, rgba(0,0,0,0) 25%, rgba(0,0,0,.8)); } }
+.mosaic__item--tall { grid-row: span 2; }
+.mosaic__item--pano { grid-column: 1 / -1; grid-row: span 2; }
+.mosaic__item img[src*="foto-02"] { object-position: 50% 40%; }
+.store img { object-position: 70% 25%; }
+.music__player img { object-position: 50% 40%; }
+@media (max-width: 734px) {
+  .mosaic__item--tall { grid-row: span 2; }
+  .mosaic__item--pano { grid-row: span 1; }
+}
+.record img[src*="record-guinness"] { object-position: 50% 30%; }
+.record::after { background: linear-gradient(180deg, rgba(0,0,0,0) 25%, rgba(0,0,0,.6) 55%, rgba(0,0,0,.92) 100%); }
+.store img { object-position: 85% 25%; }
