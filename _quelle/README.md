@@ -82,6 +82,7 @@ Ohne Python: en.html und es.html von Hand anpassen – dieselbe Änderung in all
 
 - [ ] **WhatsApp-Nummer** in `content.js` → `window.WHATSAPP_NUMBER = "58412…"` (nur Ziffern, mit Ländervorwahl). Bis dahin öffnet WhatsApp ohne Empfänger. Stand 20.11.2026: Philip hat noch keine Nummer.
 - [ ] **Amazon-Links** in `content.js` → Feld `url` je Produkt. Philip liefert „später“. Leer = „Link folgt“.
+- [x] **Amazon-Shop** (05.12.2026): Banner verlinkt https://www.amazon.com/shop/carlospedrobase. Musik-Sektion mit SoundCloud (carlospedro-1) und Spotify.
 - [x] **Logo** eingesetzt (22.11.2026): Header `assets/logo-jet-white.svg`, Hero + Favicon `assets/logo-monogram.svg`, Footer `assets/logo-jet-black.svg`, Vollversion `assets/logo-cb.svg`.
 - [ ] **Echte Fotos** statt KI-Bilder (assets/), Bildnachweis für Fotografen.
 - [ ] **Partner** (Logos, Links) – aktuell nur Furia Team + 3 Platzhalter.

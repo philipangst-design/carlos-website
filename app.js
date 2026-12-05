@@ -141,6 +141,18 @@
     v.replaceWith(wrap);
   }));
 
+  // SoundCloud: Player erst bei Klick laden (keine Cookies vorher)
+  document.querySelectorAll(".js-sc").forEach((b) => b.addEventListener("click", () => {
+    const f = document.createElement("iframe");
+    f.src = b.dataset.src.replace("auto_play=false", "auto_play=true");
+    f.title = "SoundCloud";
+    f.allow = "autoplay";
+    const wrap = document.createElement("div");
+    wrap.className = "music__player is-playing";
+    wrap.appendChild(f);
+    b.replaceWith(wrap);
+  }));
+
   // Zähler
   const c = document.querySelector(".js-count");
   if (c && !matchMedia("(prefers-reduced-motion: reduce)").matches) {

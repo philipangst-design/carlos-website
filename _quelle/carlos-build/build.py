@@ -6,6 +6,8 @@ from pathlib import Path
 import re, sys
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parent / "carlos-site"
+if not SITE.exists():  # im Repo liegt die Website im Wurzelordner
+    SITE = HERE.parent.parent
 sys.path.insert(0, str(HERE))
 from translations import T
 
